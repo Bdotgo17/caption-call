@@ -1,0 +1,27 @@
+kind = "mobile"
+previewPath = "/"
+title = "CaptionCall"
+version = "1.0.0"
+id = "artifacts/caption-call"
+router = "expo-domain"
+
+[[integratedSkills]]
+name = "expo"
+version = "1.0.0"
+
+[[services]]
+ensurePreviewReachable = "/status"
+localPort = 21726
+name = "expo"
+paths = ["/"]
+
+[services.development]
+run = "pnpm --filter @workspace/caption-call run dev"
+
+[services.env]
+PORT = "21726"
+BASE_PATH = "/"
+
+[services.production]
+build = ["pnpm", "--filter", "@workspace/caption-call", "run", "build"]
+run = ["pnpm", "--filter", "@workspace/caption-call", "run", "serve"]
